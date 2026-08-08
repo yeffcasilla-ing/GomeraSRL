@@ -1,0 +1,152 @@
+/* Styles for GomeraRD SRL Global & Section Search Bar */
+
+.search-container {
+    position: relative;
+    max-width: 480px;
+    width: 100%;
+}
+
+.search-container .input-group {
+    background-color: #F8F9FA;
+    border: 1px solid #E9ECEF;
+    border-radius: 30px;
+    padding: 2px 8px;
+    transition: all 0.25s ease-in-out;
+}
+
+.search-container .input-group:focus-within {
+    background-color: #FFFFFF;
+    border-color: #1565C0;
+    box-shadow: 0 4px 14px rgba(21, 101, 192, 0.15);
+}
+
+.search-container .form-control {
+    background: transparent;
+    border: none;
+    font-size: 0.92rem;
+    color: #333333;
+    padding-left: 8px;
+}
+
+.search-container .form-control:focus {
+    box-shadow: none;
+    background: transparent;
+}
+
+.search-container .input-group-text {
+    background: transparent;
+    border: none;
+    color: #6C757D;
+    font-size: 0.95rem;
+}
+
+.search-container #clearSearchBtn {
+    background: transparent;
+    border: none;
+    color: #A0AEC0;
+    cursor: pointer;
+    padding: 0 8px;
+    transition: color 0.2s ease;
+}
+
+.search-container #clearSearchBtn:hover {
+    color: #E53E3E;
+}
+
+/* Global Search Live Results Dropdown */
+#searchResultsDropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    max-height: 420px;
+    overflow-y: auto;
+    z-index: 1050;
+    display: none;
+}
+
+.search-category-header {
+    background: #F8F9FA;
+    color: #1565C0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #EDF2F7;
+    border-top: 1px solid #EDF2F7;
+}
+
+.search-category-header:first-child {
+    border-top: none;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    color: #2D3748;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+    border-bottom: 1px solid #F7FAFC;
+    cursor: pointer;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover, .search-result-item.active {
+    background-color: #E3F2FD;
+    color: #0D47A1;
+    text-decoration: none;
+}
+
+.search-result-item .item-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+    display: block;
+}
+
+.search-result-item .item-subtitle {
+    font-size: 0.78rem;
+    color: #718096;
+}
+
+.search-result-item .item-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+/* Custom Highlight style for matched query terms */
+.search-highlight {
+    background-color: #FFF9C4;
+    color: #1A237E;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* Filter info bar above tables */
+.table-filter-info {
+    font-size: 0.82rem;
+    color: #6C757D;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.table-filter-info .badge {
+    font-size: 0.75rem;
+}

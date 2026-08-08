@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80">
+  <defs>
+    <linearGradient id="gradRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="gradInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Wheel Outer Tire Circle -->
+  <g transform="translate(10, 5)">
+    <circle cx="35" cy="35" r="32" fill="#0F172A" stroke="url(#gradRing)" stroke-width="4" filter="url(#glow)"/>
+    <!-- Tire Treads -->
+    <path d="M 35 7 L 35 13 M 35 57 L 35 63 M 7 35 L 13 35 M 57 35 L 63 35 M 15 15 L 19 19 M 51 51 L 55 55 M 15 55 L 19 51 M 51 19 L 55 15" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+    <!-- Rim Inner -->
+    <circle cx="35" cy="35" r="18" fill="url(#gradInner)"/>
+    <circle cx="35" cy="35" r="10" fill="#0F172A"/>
+    <circle cx="35" cy="35" r="5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Company Typography -->
+  <text x="90" y="44" font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" fill="#FFFFFF" letter-spacing="0.5">
+    Gomera<tspan fill="#38BDF8">RD</tspan>
+  </text>
+  <text x="91" y="62" font-family="'Inter', system-ui, -apple-system, sans-serif" font-weight="600" font-size="12" fill="#94A3B8" letter-spacing="2">
+    SRL • REP. DOMINICANA
+  </text>
+</svg>

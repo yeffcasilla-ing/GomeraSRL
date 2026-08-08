@@ -1,0 +1,15 @@
+Options -Indexes
+RewriteEngine On
+
+# Proteger carpetas sensibles (Bloquear acceso directo retornando un 403 Forbidden)
+RewriteRule ^(app|config|models|controllers|database|routes|logs)/ - [F,L]
+
+# Redirigir todo al index.php (Front Controller)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+
+# Proteger archivos sensibles mediante sintaxis nativa de Apache 2.4
+<FilesMatch "\.(env|sql|md|log)$">
+    Require all denied
+</FilesMatch>
