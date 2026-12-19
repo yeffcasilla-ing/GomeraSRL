@@ -1,0 +1,15 @@
+# Logs y artefactos temporales
+logs/*.log
+dist/
+*.bak
+*.tmp
+
+# Seguridad — nunca subir secretos ni credenciales
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+id_rsa*
+id_ed25519*

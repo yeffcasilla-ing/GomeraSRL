@@ -1,0 +1,63 @@
+name: CI & Release (PHP 8 / MySQL)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lint-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout cÃ³digo fuente
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo, pdo_mysql, mbstring
+
+      - name: Validar sintaxis PHP (todos los archivos propios)
+        run: |
+          set -e
+          find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 php -l
+
+      - name: Verificar existencia de scripts SQL
+        run: |
+          test -f sql/gomerard_db.sql
+          test -f index.php
+
+      - name: Empaquetar distribuciÃ³n limpia de producciÃ³n y base de datos
+        run: |
+          TAG="${GITHUB_REF_NAME:-ci-build}"
+          mkdir -p dist/artifacts dist/stage
+          cp -r app assets config controllers models routes views vendor docs index.php .htaccess README.md dist/stage/
+          mkdir -p dist/stage/logs dist/stage/uploads
+          touch dist/stage/logs/.gitkeep dist/stage/uploads/.gitkeep
+          (cd dist/stage && zip -r "../artifacts/GomeraSRL-${TAG}-php-production.zip" .)
+          (cd sql && zip -r "../dist/artifacts/GomeraSRL-${TAG}-database-sql.zip" *.sql)
+          (cd dist/artifacts && sha256sum *.zip > SHA256SUMS.txt)
+
+      - name: Subir artefactos descargables
+        uses: actions/upload-artifact@v4
+        with:
+          name: gomerasrl-production
+          path: dist/artifacts/*
+
+      - name: Publicar GitHub Release en tags v*
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
+            echo "Release ${{ github.ref_name }} ya existe; se conservan los artefactos publicados y quedan disponibles también en Actions Artifacts."
+          else
+            gh release create "${{ github.ref_name }}" dist/artifacts/* --title "${{ github.ref_name }}" --generate-notes
+          fi
