@@ -1,4 +1,4 @@
-name: CI & Release (PHP 8 / MySQL)
+name: CI & Release (PHP 8 / MySQL + Lanzador Windows)
 
 on:
   push:
@@ -12,10 +12,10 @@ permissions:
   contents: write
 
 jobs:
-  lint-and-package:
+  lint-and-package-php:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout cÃ³digo fuente
+      - name: Checkout código fuente
         uses: actions/checkout@v4
 
       - name: Configurar PHP 8.3
@@ -29,14 +29,16 @@ jobs:
           set -e
           find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 php -l
 
-      - name: Verificar existencia de scripts SQL
+      - name: Verificar estructura del Sistema de Gestión de Inventario
         run: |
           test -f sql/gomerard_db.sql
           test -f index.php
+          test -f config/config.production.example.php
 
-      - name: Empaquetar distribuciÃ³n limpia de producciÃ³n y base de datos
+      - name: Empaquetar distribución limpia de producción y base de datos
         run: |
-          TAG="${GITHUB_REF_NAME:-ci-build}"
+          SAFE_REF="${GITHUB_REF_NAME//\//-}"
+          TAG="${SAFE_REF:-ci-build}"
           mkdir -p dist/artifacts dist/stage
           cp -r app assets config controllers models routes views vendor docs index.php .htaccess README.md dist/stage/
           mkdir -p dist/stage/logs dist/stage/uploads
@@ -57,7 +59,21 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
-            echo "Release ${{ github.ref_name }} ya existe; se conservan los artefactos publicados y quedan disponibles también en Actions Artifacts."
+            echo "Release ${{ github.ref_name }} ya existe; se conservan los artefactos publicados."
           else
-            gh release create "${{ github.ref_name }}" dist/artifacts/* --title "${{ github.ref_name }}" --generate-notes
+            gh release create "${{ github.ref_name }}" dist/artifacts/* --title "${{ github.ref_name }} — GomeraRD SRL (Sistema de Gestión de Inventario)" --generate-notes
           fi
+
+  build-launcher-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout código fuente
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Compilar lanzador Windows (Sistema de Gestión de Inventario)
+        run: dotnet build launcher/GomeraRD.Launcher.csproj -c Release

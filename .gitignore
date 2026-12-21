@@ -13,3 +13,7 @@ dist/
 *.pfx
 id_rsa*
 id_ed25519*
+
+# Lanzador C# (.NET)
+launcher/bin/
+launcher/obj/
