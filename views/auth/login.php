@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - GomeraRD Inventory</title>
+    <title>Iniciar Sesión — GomeraRD SRL | Sistema de Gestión de Inventario</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts -->
@@ -51,7 +51,7 @@
 <div class="login-card text-center">
     <img src="assets/images/logo.png" alt="GomeraRD Logo" class="img-fluid mb-3" style="max-height: 80px; width: auto;">
     <h2 class="mb-2 text-brand">GomeraRD SRL</h2>
-    <p class="text-muted mb-4">Acceso al Sistema de Inventario</p>
+    <p class="text-muted mb-4">Sistema de Gestión de Inventario</p>
     
     <?php if(!empty($data['error'])) : ?>
         <div class="alert alert-danger py-2" role="alert">

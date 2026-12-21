@@ -1,9 +1,14 @@
-# Plataforma Web de Gestión de Inventario para GomeraRD SRL
+# GomeraRD SRL — Sistema de Gestión de Inventario
 **Código:** GOMERARD-INV-2026-01
 **Dominio Oficial:** [https://gomerasrl.online](https://gomerasrl.online)
 
 ## Descripción
-Sistema Web de Inventario Empresarial diseñado bajo arquitectura MVC (Model-View-Controller) en PHP 8 y MySQL 8, para el control de inventario de neumáticos (gomas).
+**Sistema de Gestión de Inventario** empresarial desarrollado bajo arquitectura MVC (Model-View-Controller) en **PHP 8** y **MySQL 8**, orientado al control de inventario de neumáticos (gomas), entradas, salidas, facturación y reportes operativos.
+
+## Instalación Rápida en Windows
+1. Descargue el instalador `GomeraSRL-v1.2.0-win-x64-setup.exe` desde la sección **Releases** de GitHub.
+2. Ejecute el asistente de **GomeraRD SRL — Sistema de Gestión de Inventario**.
+3. Abra el acceso directo **GomeraRD SRL - Sistema de Gestión de Inventario** para diagnosticar su entorno (XAMPP/PHP/MySQL), vincular `htdocs\GOMERAsrl`, inicializar `gomerard_db` si es necesario y abrir el sistema.
 
 ## Arquitectura y Tecnologías
 - **Frontend:** HTML5, CSS3, Bootstrap 5, JavaScript ES6, AJAX.

@@ -1,18 +1,19 @@
 @echo off
-title Instalador GomeraRD SRL
-:: Cambiar al directorio del script para evitar errores de ruta relativa
+chcp 65001 >nul
+title Instalador — GomeraRD SRL (Sistema de Gestión de Inventario)
 cd /d "%~dp0"
-echo ==========================================================
-echo        INICIANDO INSTALADOR AUTOMATIZADO GOMERARD
-echo ==========================================================
+echo ====================================================================
+echo    GOMERARD SRL — SISTEMA DE GESTION DE INVENTARIO
+echo    Asistente de Instalacion y Configuracion de Entorno Local
+echo ====================================================================
 echo.
-echo Este script abrira una consola de PowerShell con privilegios
-echo de Administrador para realizar las siguientes acciones:
-echo 1. Instalar Git (Control de Versiones)
-echo 2. Instalar Visual Studio Code (Editor de Codigo)
-echo 3. Instalar XAMPP (Apache, PHP 8.2 y MySQL)
-echo 4. Configurar el enlace simbolico de tu proyecto OneDrive
+echo Este asistente comprobara su entorno local (XAMPP / Apache / PHP 8 / MySQL),
+echo vinculara el Sistema de Gestion de Inventario en htdocs y verificara la BD.
 echo.
-echo Presiona una tecla para continuar...
-pause >nul
-powershell -NoProfile -ExecutionPolicy Bypass -File "setup.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup.ps1"
+if errorlevel 1 (
+    echo.
+    echo [AVISO] La configuracion reporto advertencias. Revise los mensajes anteriores.
+)
+echo.
+pause

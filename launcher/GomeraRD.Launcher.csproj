@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>GomeraRD-Inventario</AssemblyName>
+    <RootNamespace>GomeraRD.Launcher</RootNamespace>
+    <Version>1.2.0</Version>
+    <Product>GomeraRD SRL — Sistema de Gestión de Inventario</Product>
+    <AssemblyTitle>GomeraRD SRL — Sistema de Gestión de Inventario</AssemblyTitle>
+    <Description>Lanzador y asistente operativo para el Sistema de Gestión de Inventario GomeraRD SRL (PHP 8 / MySQL 8).</Description>
+    <Authors>Yeferson Casilla</Authors>
+  </PropertyGroup>
+
+</Project>
